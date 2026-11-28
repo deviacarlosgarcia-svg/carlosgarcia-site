@@ -63,10 +63,14 @@
 
     button.disabled = true;
     setStatus("Enviando...", "");
+    // Limite de 15 s: se o n8n não responder, o visitante vê a alternativa (WhatsApp ou e-mail)
+    var controle = window.AbortController ? new AbortController() : null;
+    var limite = controle ? setTimeout(function () { controle.abort(); }, 15000) : null;
     fetch(webhook, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data)
+      body: JSON.stringify(data),
+      signal: controle ? controle.signal : undefined
     })
       .then(function (r) {
         if (r.status === 400) {
@@ -86,6 +90,6 @@
       .catch(function () {
         setStatus("Não foi possível enviar agora. Tente pelo WhatsApp ou e-mail abaixo.", "err");
       })
-      .finally(function () { button.disabled = false; });
+      .finally(function () { if (limite) clearTimeout(limite); button.disabled = false; });
   });
 })();

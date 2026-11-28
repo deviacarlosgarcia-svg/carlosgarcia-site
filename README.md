@@ -15,7 +15,7 @@ Site estático (HTML, CSS e JavaScript puros), sem build e sem dependências. Ho
 | `curriculo-carlos-eduardo.pdf` | Currículo para download |
 | `assets/` | Estilos, script e fotos |
 | `CNAME` | Diz ao GitHub Pages que o domínio é carlosgarcia.tech |
-| `.nojekyll` | Publica os arquivos exatamente como estão |
+| `ig-ponte.html` | Página auxiliar temporária para enviar as artes do Instagram; apagar quando não for mais usada |
 | `robots.txt`, `sitemap.xml`, `favicon.svg` | SEO e ícone |
 | `_headers` | Sem efeito no GitHub Pages; mantido para uma futura migração |
 
@@ -35,7 +35,6 @@ O repositório precisa ser **público** no plano gratuito. Não há nada sigilos
 
 1. Em github.com, crie um repositório **público** chamado `carlosgarcia-site`.
 2. Clique em **uploading an existing file**, arraste **todo o conteúdo desta pasta** (inclusive `CNAME` e a pasta `assets`) e confirme em **Commit changes**.
-   - O arquivo `.nojekyll` começa com ponto e pode ficar oculto no seu computador. Se não aparecer, tudo bem: o site funciona sem ele.
 
 ### 2. Ativar o GitHub Pages
 
@@ -99,5 +98,5 @@ A URL do webhook fica visível no código do site, como em qualquer formulário.
 
 - Vídeo de 2 a 3 minutos no estudo de caso (bloco comentado em `caso-assistente-ia.html`)
 - Custo mensal real do assistente no estudo de caso
-- Preços de referência nos pacotes, após o primeiro piloto
+- Revisar os preços de referência dos pacotes após o primeiro piloto
 - Seção de casos com cliente real, quando houver autorização para publicar
