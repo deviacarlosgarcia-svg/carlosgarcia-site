@@ -72,13 +72,7 @@ O formulário já aponta para o workflow **Site - Formulário de Contato**, que 
 - Campos enviados em JSON: `nome`, `email`, `mensagem` e `website` (honeypot: se vier preenchido, o n8n descarta como spam)
 - O n8n valida os dados, envia o contato para o seu e-mail com resposta direta ao visitante e devolve `200` (ok) ou `400` (com a mensagem de erro, que o site mostra)
 
-**Única pendência:** no nó **Webhook Contato**, o campo **Allowed Origins (CORS)** precisa incluir o novo domínio. O valor deve ficar assim:
-
-```
-https://n8n-pro-showcase.lovable.app,https://carlosgarcia.tech,https://www.carlosgarcia.tech
-```
-
-Sem isso, o navegador bloqueia o envio a partir do novo site.
+O nó **Webhook Contato** aceita envios de `carlosgarcia.tech`, `www.carlosgarcia.tech` e do site antigo `n8n-pro-showcase.lovable.app` (campo **Allowed Origins (CORS)**). Há também um limite de 5 mensagens por IP por hora (resposta `429`, que o site mostra ao visitante).
 
 Se o n8n estiver fora do ar, o visitante vê uma mensagem pedindo contato por WhatsApp ou e-mail. Para voltar ao modo só e-mail, deixe `data-webhook=""` no formulário de `index.html`.
 

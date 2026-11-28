@@ -73,7 +73,7 @@
       signal: controle ? controle.signal : undefined
     })
       .then(function (r) {
-        if (r.status === 400) {
+        if (r.status === 400 || r.status === 429) {
           return r.json().catch(function () { return {}; }).then(function (j) {
             setStatus(j.erro || "Confira os campos e tente de novo.", "err");
             return "handled";
