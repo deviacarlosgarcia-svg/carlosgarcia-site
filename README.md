@@ -15,7 +15,7 @@ Site estático (HTML, CSS e JavaScript puros), sem build e sem dependências. Ho
 | `curriculo-carlos-eduardo.pdf` | Currículo para download |
 | `assets/` | Estilos, script e fotos |
 | `CNAME` | Diz ao GitHub Pages que o domínio é carlosgarcia.tech |
-| `.nojekyll` | Publica os arquivos exatamente como estão |
+| `ig-ponte.html` | Página auxiliar temporária para enviar as artes do Instagram; apagar quando não for mais usada |
 | `robots.txt`, `sitemap.xml`, `favicon.svg` | SEO e ícone |
 | `_headers` | Sem efeito no GitHub Pages; mantido para uma futura migração |
 
@@ -35,7 +35,6 @@ O repositório precisa ser **público** no plano gratuito. Não há nada sigilos
 
 1. Em github.com, crie um repositório **público** chamado `carlosgarcia-site`.
 2. Clique em **uploading an existing file**, arraste **todo o conteúdo desta pasta** (inclusive `CNAME` e a pasta `assets`) e confirme em **Commit changes**.
-   - O arquivo `.nojekyll` começa com ponto e pode ficar oculto no seu computador. Se não aparecer, tudo bem: o site funciona sem ele.
 
 ### 2. Ativar o GitHub Pages
 
@@ -73,13 +72,9 @@ O formulário já aponta para o workflow **Site - Formulário de Contato**, que 
 - Campos enviados em JSON: `nome`, `email`, `mensagem` e `website` (honeypot: se vier preenchido, o n8n descarta como spam)
 - O n8n valida os dados, envia o contato para o seu e-mail com resposta direta ao visitante e devolve `200` (ok) ou `400` (com a mensagem de erro, que o site mostra)
 
-**Única pendência:** no nó **Webhook Contato**, o campo **Allowed Origins (CORS)** precisa incluir o novo domínio. O valor deve ficar assim:
+O nó **Webhook Contato** aceita envios de `carlosgarcia.tech` e `www.carlosgarcia.tech` (campo **Allowed Origins (CORS)**). Há também um limite de 5 mensagens por IP por hora (resposta `429`, que o site mostra ao visitante).
 
-```
-https://n8n-pro-showcase.lovable.app,https://carlosgarcia.tech,https://www.carlosgarcia.tech
-```
-
-Sem isso, o navegador bloqueia o envio a partir do novo site.
+O workflow **Site · Limpeza LGPD (12 meses)** roda todo dia às 3h40 e apaga leads sem contato há mais de 12 meses (planilha e memória do assistente) e visitas com mais de 12 meses, como promete a política de privacidade.
 
 Se o n8n estiver fora do ar, o visitante vê uma mensagem pedindo contato por WhatsApp ou e-mail. Para voltar ao modo só e-mail, deixe `data-webhook=""` no formulário de `index.html`.
 
@@ -99,5 +94,5 @@ A URL do webhook fica visível no código do site, como em qualquer formulário.
 
 - Vídeo de 2 a 3 minutos no estudo de caso (bloco comentado em `caso-assistente-ia.html`)
 - Custo mensal real do assistente no estudo de caso
-- Preços de referência nos pacotes, após o primeiro piloto
+- Revisar os preços de referência dos pacotes após o primeiro piloto
 - Seção de casos com cliente real, quando houver autorização para publicar
